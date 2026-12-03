@@ -498,7 +498,7 @@ export default function CoveredCallForm() {
                       }
                       if (e.key === 'Enter' && acIndex >= 0) {
                         const target = acResults[acIndex]
-                        commitTicker(target.symbol, target.isCanadian ? 'CA' : undefined)
+                        commitTicker(target.symbol, target.isCanadian ? 'CA' : 'US')
                         return
                       }
                     }
@@ -520,7 +520,7 @@ export default function CoveredCallForm() {
                   {acResults.map((r, i) => (
                     <li
                       key={r.symbol}
-                      onMouseDown={() => commitTicker(r.symbol, r.isCanadian ? 'CA' : undefined)}
+                      onMouseDown={() => commitTicker(r.symbol, r.isCanadian ? 'CA' : 'US')}
                       onMouseEnter={() => setAcIndex(i)}
                       className={`flex items-baseline justify-between gap-2 px-4 py-2.5 cursor-pointer transition-colors ${
                         i === acIndex ? 'bg-indigo-50' : 'hover:bg-gray-50'
